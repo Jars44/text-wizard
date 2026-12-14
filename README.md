@@ -1,87 +1,31 @@
-# 🧹 Text Wizard - Online Tool for Cleaning Messy Text
+# Text Wizard - Online Tool for Cleaning Messy Text
+
+> **Exploration Project**
+>
+> This repository is a personal exploration project. I built it to try ideas out and learn in public, so expect unfinished edges and changing directions. It is not maintained as a finished product.
 
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/Jars44/text-wizard/blob/main/LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://jars44.github.io/text-wizard/)
 
-> A simple, free web application to clean and format messy text. Remove markdown symbols, trim spaces, and prepare text for WhatsApp with ease.
+## Description
 
-## 📋 Table of Contents
+Text Wizard cleans messy pasted text in the browser. Paste text into the input area, run Format Text or Markdown to Text, then copy the raw cleaned output or a WhatsApp formatted version. The page pairs HTML5 markup with Tailwind CSS for layout, vanilla JavaScript for the text processing, Marked.js for Markdown parsing, and Font Awesome icons, and all of that work happens on the client side.
 
-- [🧹 Text Wizard - Online Tool for Cleaning Messy Text](#-text-wizard---online-tool-for-cleaning-messy-text)
-  - [📋 Table of Contents](#-table-of-contents)
-  - [✨ Key Features](#-key-features)
-  - [🚀 Live Demo](#-live-demo)
-  - [📖 How to Use](#-how-to-use)
-  - [🛠️ Technologies Used](#️-technologies-used)
-  - [🔧 Internal Logic](#-internal-logic)
-    - [Default Rules](#default-rules)
-  - [🧩 Developer: Rule Engine \& Extensibility](#-developer-rule-engine--extensibility)
-    - [Rule Format](#rule-format)
-    - [Extending the Engine](#extending-the-engine)
-  - [🏃‍♂️ Running the Project](#️-running-the-project)
-    - [Prerequisites](#prerequisites)
-    - [Installation](#installation)
-  - [🤝 Contributing](#-contributing)
-    - [Development Guidelines](#development-guidelines)
-  - [🔍 Troubleshooting](#-troubleshooting)
-    - [Common Issues](#common-issues)
-    - [Browser Compatibility](#browser-compatibility)
-  - [❓ FAQ](#-faq)
-  - [📄 License](#-license)
+## Project Contents
 
-## ✨ Key Features
+- `index.html`: Page markup with the input and output areas, Format Text, Markdown to Text, Clear Text, Copy Raw Text, and Copy for WA buttons, the viewport meta tag for phone screens, and CDN links for Tailwind CSS, Marked.js, and Font Awesome. Works on desktop and mobile screens, and the live copy sits at [Text Wizard Demo](https://jars44.github.io/text-wizard/).
+- `main.js`: Text cleaning pipeline and rule engine. It removes Markdown symbols such as `*`, `_`, `~`, and backticks, trims extra spaces, limits consecutive empty lines, strips separator lines made only of hash symbols or dashes, converts Markdown to plain text while keeping the structure readable, converts text to WhatsApp formatting, and handles copy and reset actions.
+- `README.md`: This project overview, usage notes, and rule engine description.
+- `LICENSE`: MIT License text for this project.
+- `CONTRIBUTING.md`: Fork, branch, and pull request steps for anyone who wants to send a change.
+- `CODE_OF_CONDUCT.md`: Behaviour expected in issues and pull requests, plus how to report a problem.
+- `SECURITY.md`: Notes on the experimental status of this project and how to report a security concern privately.
+- `.github/PULL_REQUEST_TEMPLATE.md`: Checklist shown when opening a pull request.
+- `.gitignore`: Local OS and editor files kept out of version control.
 
-- 🧽 **Clean Text**: Automatically remove unwanted markdown symbols like `*`, `_`, `~`, and backticks
-- ✂️ **Trim Spaces**: Eliminate extra spaces and limit consecutive empty lines
-- 🗑️ **Remove Separators**: Strip out lines with only hash symbols or dashes
-- 📝 **Markdown Conversion**: Convert markdown to plain text, preserving structure
-- 📋 **Copy Functionality**: One-click copying for raw text and WhatsApp-formatted versions
-- 🔄 **Quick Reset**: Clear input and output with a single button
-- 📱 **Responsive Design**: Works seamlessly on desktop and mobile devices
-- ⚡ **No Installation**: Runs entirely in your browser, no setup required
+Using the tool takes four steps. Paste messy text into the input area. Click Format Text to clean and format it, Markdown to Text to convert Markdown into plain text, or Clear Text to reset the input and output areas. Read the processed text in the output area. Copy the result with Copy Raw Text for the plain cleaned version or Copy for WA for WhatsApp compatible formatting.
 
-## 🚀 Live Demo
-
-Experience the tool live: **[Text Wizard Demo](https://jars44.github.io/text-wizard/)**
-
-## 📖 How to Use
-
-1. **Paste Your Text**: Copy and paste messy text into the input area
-2. **Choose Action**:
-   - Click **✨ Format Text** to clean and format the text
-   - Click **📝 Markdown to Text** to convert markdown to plain text
-   - Click **🗑️ Clear Text** to reset everything
-3. **View Results**: See the processed text in the output area
-4. **Copy Results**:
-   - **📋 Copy Raw Text** for plain cleaned text
-   - **💬 Copy for WA** for WhatsApp-compatible formatting
-
-## 🛠️ Technologies Used
-
-- **HTML5**: Semantic structure and accessibility
-- **Tailwind CSS**: Utility-first CSS framework for responsive design
-- **Vanilla JavaScript**: Client-side text processing and DOM manipulation
-- **Marked.js**: Lightweight markdown parser for conversion
-- **Font Awesome**: Icons for enhanced UI
-
-## 🔧 Internal Logic
-
-The application processes text through a multi-step pipeline:
-
-1. **Normalization**: Convert line endings to Unix format
-2. **Rule Application**: Apply configurable rules to each line
-3. **Line Limiting**: Restrict consecutive blank lines
-4. **WhatsApp Formatting**: Convert markdown to WhatsApp-compatible syntax
-
-### Default Rules
-
-- Remove separator lines (---, ##, ###)
-- Trim and reduce multiple spaces
-- Preserve code blocks during processing
-
-## 🧩 Developer: Rule Engine & Extensibility
-
-The core uses a flexible rule-based engine in `main.js` for easy customization:
+Processing runs through a small pipeline in `main.js`. Line endings are normalized to Unix format, each line passes through the configured rules, long runs of blank lines get limited, and the WhatsApp step rewrites Markdown syntax into forms WhatsApp accepts. The default rules remove separator lines (`---`, `##`, `###`), trim each line and reduce repeated internal spaces, and leave fenced code blocks untouched during processing. Each rule carries an `id`, a `match` that is either a regex pattern or a custom function, and an `action` such as `remove`, `removeSpaces`, `trimReduce`, or `addEmptyAfter`. To change the formatting, edit `DEFAULT_RULES` in `main.js`, use a regex for simple matching or a function for harder logic, then open the page locally and test the change by hand.
 
 ```javascript
 const DEFAULT_RULES = [
@@ -91,88 +35,40 @@ const DEFAULT_RULES = [
 ];
 ```
 
-### Rule Format
+Once the page has loaded, it keeps working without an internet connection because the browser caches the CDN files. Your text stays on your device, since all processing happens in your browser and nothing gets stored anywhere. Rules ship predefined, although the source is open for anyone who wants to adjust them. Markdown support covers headers, bold and italic text, inline code, and basic formatting, while complicated structures can still need a manual tidy up. If formatting stops working, check the browser console for JavaScript errors. Copy problems usually mean clipboard permissions are turned off. Styling problems often clear after wiping the browser cache or opening the page in a private window, and phone layout depends on the viewport meta tag in `index.html`. Bug reports are welcome as GitHub issues with steps to reproduce plus your browser and operating system details.
 
-- **id**: Unique identifier for the rule
-- **match**: Either a regex pattern or custom function
-- **action**: Processing action (`remove`, `removeSpaces`, `trimReduce`, `addEmptyAfter`)
+## Project Structure
 
-### Extending the Engine
+```text
+.
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md
+├── .gitignore
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── SECURITY.md
+├── index.html
+└── main.js
+```
 
-1. Modify `DEFAULT_RULES` in `main.js` to add new rules
-2. Use regex for pattern matching or functions for complex logic
-3. Test changes by running the app locally
+## Running the Project
 
-## 🏃‍♂️ Running the Project
+Prerequisites:
 
-### Prerequisites
+- A modern web browser (Chrome, Firefox, Safari, Edge). Versions listed in the original notes are Chrome 70+, Firefox 65+, Safari 12+, and Edge 79+.
+- An internet connection for CDN resources on first load. The connection is optional for offline use once the browser has cached those files.
 
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- Internet connection for CDN resources (optional for offline use)
+Clone the repository and open the page:
 
-### Installation
+```bash
+git clone https://github.com/Jars44/text-wizard.git
+cd text-wizard
+```
 
-1. Clone the repository:
+Open `index.html` in your browser. No build process or server is required, and the page runs entirely in the browser with no setup beyond that.
 
-   ```bash
-   git clone https://github.com/Jars44/text-wizard.git
-   cd text-wizard
-   ```
+## License
 
-2. Open `index.html` in your browser
-
-That's it! No build process or server required.
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how to get started:
-
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/amazing-feature`
-3. **Commit** your changes: `git commit -m 'Add amazing feature'`
-4. **Push** to the branch: `git push origin feature/amazing-feature`
-5. **Open** a Pull Request
-
-### Development Guidelines
-
-- Follow existing code style
-- Add tests for new features
-- Update documentation as needed
-- Ensure responsive design works on mobile
-
-## 🔍 Troubleshooting
-
-### Common Issues
-
-- **Text not formatting**: Check browser console for JavaScript errors
-- **Copy not working**: Ensure clipboard permissions are enabled
-- **Styling issues**: Clear browser cache or try incognito mode
-- **Mobile display**: Ensure viewport meta tag is present
-
-### Browser Compatibility
-
-- ✅ Chrome 70+
-- ✅ Firefox 65+
-- ✅ Safari 12+
-- ✅ Edge 79+
-
-## ❓ FAQ
-
-**Q: Can I use this offline?**  
-A: Yes! Once loaded, the app works without internet. CDN resources are cached locally.
-
-**Q: Is my data stored anywhere?**  
-A: No. All processing happens in your browser. Text never leaves your device.
-
-**Q: Can I customize the formatting rules?**  
-A: Currently, rules are predefined, but the code is open-source for modifications.
-
-**Q: What markdown elements are supported?**  
-A: Headers, bold/italic text, inline code, and basic formatting. Complex structures may need manual adjustment.
-
-**Q: How do I report bugs?**  
-A: Open an issue on GitHub with steps to reproduce and your browser/OS info.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for the full text.
